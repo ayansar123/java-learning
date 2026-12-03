@@ -1,0 +1,105 @@
+# Student Manager
+
+A console application to manage student records, built with **Java**, **JDBC** and **MySQL**.
+
+## Features
+
+- Add a student with a name and marks
+- View all students
+- Update a student's marks
+- Delete a student
+- Show stats: total students, average marks and highest marks
+- Input checks: marks must be between 0 and 100, the name cannot be empty, and the app asks again if letters are typed where a number is needed
+- Safe database access with `PreparedStatement` (protects against SQL injection)
+
+## Tech Stack
+
+- Java (JDK 21 or newer)
+- MySQL 8
+- JDBC with MySQL Connector/J
+- IntelliJ IDEA
+
+## Project Structure
+
+```
+src/
+ |-- Db.java               (database connection)
+ |-- StudentManager.java   (menu and all operations)
+```
+
+## Setup
+
+**1. Create the database**
+
+Run this in MySQL Workbench:
+
+```sql
+CREATE DATABASE IF NOT EXISTS college_db;
+USE college_db;
+
+CREATE TABLE IF NOT EXISTS students (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(50) NOT NULL,
+    marks INT NOT NULL
+);
+```
+
+**2. Add the MySQL driver**
+
+In IntelliJ: File, Project Structure, Libraries, + , From Maven, then search for `com.mysql:mysql-connector-j` and add the latest version.
+
+**3. Set your database login**
+
+Open `Db.java` and change the user and password to your own MySQL login:
+
+```java
+private static final String USER = "your_user";
+private static final String PASS = "your_password";
+```
+
+**4. Run**
+
+Run `StudentManager.java`.
+
+## Sample Run
+
+```
+1. Add student
+2. View all
+3. Update marks
+4. Delete student
+5. Stats
+0. Exit
+Choose: 1
+Name: Ayan
+Marks (0-100): 85
+Student added
+
+Choose: 2
+1 | Ayan | 85
+
+Choose: 5
+Students = 1
+Average = 85.00
+Highest = 85
+```
+
+## How It Works
+
+- `Db.java` keeps the connection settings in one place.
+- Each menu option is its own method in `StudentManager.java`: `addStudent`, `viewAll`, `updateMarks`, `deleteStudent` and `showStats`.
+- `readInt` keeps asking until the user types a valid number, using `try / catch`.
+- Every query uses `PreparedStatement` with `?` placeholders.
+
+## Future Improvements
+
+- Add a `Student` class and show students as objects
+- Search students by name
+- Show only students who passed
+- Build a REST API version with Spring Boot
+
+## Author
+
+**Ayan Sarguru**
+GitHub: [github.com/ayansar123](https://github.com/ayansar123)
+LinkedIn: [linkedin.com/in/ayan-sarguru](https://linkedin.com/in/ayan-sarguru)
